@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Bank Sampah - Hitung Setoran</title>
+    <style>
+        /* Gaya CSS Sederhana */
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; background-color: #f0fff0; color: #333; }
+        header { background-color: #388e3c; /* Hijau Tua */ color: white; padding: 1.5em 0; text-align: center; margin-bottom: 25px; border-radius: 8px; }
+        .container { max-width: 700px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { color: #388e3c; border-bottom: 2px solid #e0e0e0; padding-bottom: 8px; margin-top: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #555; }
+        .form-group input, .form-group select { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 1em; }
+        
+        /* Gaya khusus untuk kotak hasil */
+        .result-box {
+            margin-top: 30px;
+            padding: 20px;
+            border: 3px solid #4CAF50;
+            background-color: #e5fbc4;
+            border-radius: 8px;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-align: center;
+        }
+        .result-box span {
+            color: #00ff0d;
+            font-size: 2em;
+            display: block;
+            margin-top: 10px;
+        }
+        footer { text-align: center; padding: 1em 0; margin-top: 30px; color: #777; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🌱 Bank Sampah Pelita</h1>
+
+        <p>Hitung Nilai Setoran Sampah Anda</p>
+    </header>
+
+    <div class="container">
+        
+        
+        <section id="kalkulator-setoran">
+            <h2>💰 Kalkulator Nilai Sampah</h2>
+            <p>Masukkan jenis dan berat sampah Anda untuk mengetahui nilai setoran.</p>
+            
+            <div class="form-group">
+                <label for="jenis_sampah">Pilih Jenis Sampah:</label>
+                <select id="jenis_sampah" name="jenis_sampah" required onchange="hitungNilai()">
+                    <option value="0">-- Pilih Jenis Sampah --</option>
+                    <option value="400">Sampah buplek (Rp:400)</option>
+                    <option value="500">Sampah buplek/campur = (rp:500)</option>
+                    <option value="1100">sampah buku = (Rp:1.100)</option>
+                    <option value="1100">sampah buram = (Rp:1.100)</option>
+                    <option value="2000">sampah gelas bersih = (Rp:2000)</option>
+                    <option value="500">sampah krus = (Rp:500)</option>
+                    <option value="1500">sampah gelas warna = (Rp1.500)</option>
+                    <option value="2500">sampah botol bersih = (Rp:2.500)</option>
+                    <option value="75">sampah botol kaca = (Rp:75)</option>
+                    <option value="1500">sampah kardus = (Rp:1.500)</option>
+
+
+                    
+            
+
+            
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="berat">Berat (Kg):</label>
+                <input type="number" id="berat" name="berat" step="0.1" min="0" placeholder="Masukkan berat dalam Kilogram" required oninput="hitungNilai()">
+            </div>
+            
+            <div class="result-box">
+                <p>Estimasi **Nilai Setoran** Anda:</p>
+                <p id="hasil_nilai"><span>Rp 0</span></p>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="informasi-harga">
+            <h2>ℹ️ Informasi Harga Acuan</h2>
+            <p>Harga acuan yang digunakan dalam aplikasi ini:</p>
+            <ul>
+                <li>**Sampah Plastik:** Rp 2.000,- per Kilogram</li>
+                <li>**Sampah Besi:** Rp 5.000,- per Kilogram</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Pengaplikasian Bank Sampah Komunitas. Mari kelola sampah untuk masa depan yang lebih hijau.</p>
+    </footer>
+
+    <script>
+        /**
+         * Fungsi JavaScript untuk menghitung total nilai setoran
+         * berdasarkan jenis sampah dan beratnya.
+         */
+        function hitungNilai() {
+            // Ambil elemen-elemen yang dibutuhkan
+            const selectJenis = document.getElementById('jenis_sampah');
+            const inputBerat = document.getElementById('berat');
+            const hasilElement = document.getElementById('hasil_nilai');
+
+            // Ambil nilai harga (dari 'value' di select) dan berat (dari input)
+            // parseFloat() memastikan nilai adalah angka desimal.
+            const hargaPerKg = parseFloat(selectJenis.value) || 0; 
+            const berat = parseFloat(inputBerat.value) || 0;       
+
+            // Hitung total nilai: Harga dikali Berat
+            let totalNilai = hargaPerKg * berat;
+            
+            // Atasi jika ada input yang tidak valid (meskipun sudah ada min="0")
+            if (totalNilai < 0) {
+                totalNilai = 0;
+            }
+
+            // Format nilai menjadi mata uang Rupiah
+            const formatter = new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0, 
+            });
+            
+            const nilaiRupiah = formatter.format(totalNilai);
+
+            // Tampilkan hasilnya
+            hasilElement.innerHTML = `<span>${nilaiRupiah}</span>`;
+        }
+    </script>
+
+</body>
+</html>

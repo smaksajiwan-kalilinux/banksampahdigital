@@ -1,0 +1,35 @@
+RUN WEB
+
+sudo nano /etc/nginx/sites-available/banksampah.kocheng.biz.id
+
+
+server {
+    listen 80;
+    server_name banksampah.kocheng.biz.id;
+
+    location / {
+        proxy_pass http://127.0.0.1:5001;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}
+
+sudo ln -s /etc/nginx/sites-available/banksampah.kocheng.biz.id /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl restart nginx
+
+sudo ln -s /etc/nginx/sites-available/banksampah.kocheng.biz.id /etc/nginx/sites-enabled/
+ 
+sudo nginx -t
+sudo systemctl restart nginx
+
+gunicorn -w 4 -b 127.0.0.1:5000 app:app
+
+install ssl biar aman
+sudo apt update
+sudo apt install certbot python3-certbot-nginx -y
+
+sudo certbot --nginx -d banksampah.kocheng.biz.id
+
+sudo certbot renew --dry-run
